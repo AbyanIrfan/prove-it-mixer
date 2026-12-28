@@ -1,0 +1,6 @@
+name = "prove-it-mixer"
+version = "0.1.0"
+defaultTargets = ["ProveItMixer"]
+
+[[lean_lib]]
+name = "ProveItMixer"
