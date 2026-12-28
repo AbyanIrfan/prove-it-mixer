@@ -85,6 +85,8 @@ theorem qaoa_feasible {A : Type} [Amp A] (B : Nat) (circuit : List (Gate A))
   | nil => exact h
   | cons g rest ih => exact ih (apply g ψ) (gate_feasible B g ψ h)
 
+
+
 #print axioms qaoa_feasible
 
 instance : Amp Int where
@@ -94,3 +96,15 @@ def start : State Int := fun x => if x = [true, true, false, false] then 1 else 
 def out := run [.xy 1 2 3 4, .xy 0 3 3 4] start
 #eval out [true, false, true, false]
 #eval out [true, true, true, false]
+
+theorem start_feasible : Feasible 2 start := by
+  intro x hx
+  unfold start
+  split
+  · rename_i h
+    subst h
+    exact absurd rfl hx
+  . rfl
+
+theorem out_feasible : Feasible 2 out :=
+  qaoa_feasible 2 _ start start_feasible
