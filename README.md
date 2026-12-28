@@ -6,7 +6,7 @@ Machine-checked safety proofs for constrained quantum optimization, written in L
 
 Many optimization problems have a hard rule, such as "pick exactly 3 of these 10 assets". Some versions of the Quantum Approximate Optimization Algorithm (QAOA) keep that rule by using *XY mixers*, which exchange pairs of bits instead of flipping single bits. This project proves that they do.
 
-## What is proved (v0.1)
+## What is proved
 
 `qaoa_feasible`: if a state starts with exactly `B` bits set, it stays that way after any sequence of cost and XY gates. This is true for any number of bits, and any circuit depth and any choice of swap pairs.
 
@@ -18,6 +18,8 @@ Many optimization problems have a hard rule, such as "pick exactly 3 of these 10
 | `weight_swap` | Swapping two bits keeps the number of ones |
 | `gate_feasible` | One gate keeps a state feasible |
 | `qaoa_feasible` | A whole circuit keeps a state feasible |
+
+`qaoa_groupFeasible` extends this to several groups, such as "2 of 4 tech assets and 1 of 3 energy assets". Every group stays on budget as long as each swap stays inside one group. `Groups.lean` also includes a swap across groups that keeps the total but breaks both budgets.
 
 ## What is not proved
 It is also important to mention what isn't proved through this project, for now. But these can be worked on and improved upon.
@@ -41,7 +43,7 @@ lake build --wfail
 ## Roadmap
 
 - [x] v0.1: one budget
-- [ ] v0.2: several groups, each with its own budget
+- [x] v0.2: several groups, each with its own budget
 - [ ] v0.3: a checker that accepts or rejects swap pairs
 - [ ] v0.4: reachability of every valid choice
 - [ ] v0.5: an AI designer whose mixers Lean must approve
