@@ -21,12 +21,15 @@ Many optimization problems have a hard rule, such as "pick exactly 3 of these 10
 
 `qaoa_groupFeasible` extends this to several groups, such as "2 of 4 tech assets and 1 of 3 energy assets". Every group stays on budget as long as each swap stays inside one group. `Groups.lean` also includes a swap across groups that keeps the total but breaks both budgets.
 
+`check` takes a list of swap pairs and either finds no problem or reports the first bad pair: out of range, a position swapped with itself, or a swap across groups. `check_sound` proves that if it finds no problem, every circuit built from those pairs keeps every group on budget.
+
 ## What is not proved
 It is also important to mention what isn't proved through this project, for now. But these can be worked on and improved upon.
 
 - That the gates are unitary. The XY coefficients can be any values.
 - Anything about solution quality or hardware noise.
 - That a particular Qiskit circuit matches this model.
+- That an accepted mixer is useful. An empty list of swaps is safe, but it never explores anything. That is the goal of v0.4.
 
 The mathematics is well known. This project formalizes it.
 
@@ -44,7 +47,7 @@ lake build --wfail
 
 - [x] v0.1: one budget
 - [x] v0.2: several groups, each with its own budget
-- [ ] v0.3: a checker that accepts or rejects swap pairs
+- [x] v0.3: a checker that accepts or rejects swap pairs
 - [ ] v0.4: reachability of every valid choice
 - [ ] v0.5: an AI designer whose mixers Lean must approve
 - [ ] v0.6: Qiskit simulation and an interactive demo
