@@ -1,0 +1,113 @@
+{
+  "request": "Pick 2 of 4 tech stocks (AAPL, MSFT, NVDA, AVGO) and 1 of 3 energy stocks (XOM, CVX, COP)",
+  "model": "claude-sonnet-5-6",
+  "spec": {
+    "assets": [
+      {
+        "name": "AAPL",
+        "group": "tech"
+      },
+      {
+        "name": "MSFT",
+        "group": "tech"
+      },
+      {
+        "name": "NVDA",
+        "group": "tech"
+      },
+      {
+        "name": "AVGO",
+        "group": "tech"
+      },
+      {
+        "name": "XOM",
+        "group": "energy"
+      },
+      {
+        "name": "CVX",
+        "group": "energy"
+      },
+      {
+        "name": "COP",
+        "group": "energy"
+      }
+    ],
+    "groups": [
+      {
+        "name": "tech",
+        "budget": 2
+      },
+      {
+        "name": "energy",
+        "budget": 1
+      }
+    ],
+    "wishes": "",
+    "problem": ""
+  },
+  "attempts": [
+    {
+      "design": {
+        "groups": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "budgets": [
+          2,
+          1
+        ],
+        "start": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      "reasoning": "With no wishes given, I used a ring within each group, which connects all its positions with few swaps and gives more than one route between them. The start selects AAPL and MSFT in the first group and XOM in the second, meeting the budgets of 2 and 1.",
+      "verdict": {
+        "accepted": true,
+        "problems": []
+      }
+    }
+  ],
+  "accepted": true,
+  "certificate": "certificates/20261229_124936_pick_2_of_4_tech_stocks.lean"
+}

@@ -145,6 +145,21 @@ theorem accept_certified {d : Design} (h : d.accept = true) : d.Certified := by
 
 #print axioms accept_certified
 
+/-- An accepted design also stays on budget from any other on-budget state, such as an
+equal mix of all valid choices. The simulation starts from that mix. -/
+theorem accept_safe_from {d : Design} (h : d.accept = true) {A : Type} [Amp A]
+    (ψ : State A) (hψ : GroupFeasible d.group d.budget ψ) (circuit : List (Gate A))
+    (huses : ∀ g ∈ circuit, UsesOnly d.pairs g) :
+    GroupFeasible d.group d.budget (run circuit ψ) := by
+  simp only [accept, problems, List.isEmpty_iff, List.append_eq_nil_iff] at h
+  have hpairs : check d.size d.group d.pairs = none := by
+    have := h.1.2
+    unfold pairProblems at this
+    split at this
+    · assumption
+    · contradiction
+  exact check_sound d.size d.group d.budget d.pairs hpairs circuit huses ψ hψ
+
 /-! ## Example -/
 
 /-- Pick 2 of 4 tech assets and 1 of 3 energy assets. -/

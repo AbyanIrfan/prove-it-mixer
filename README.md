@@ -33,14 +33,35 @@ Describe what to pick in natural language. The LLM turns it into rules, you conf
 uv run python -m designer --demo
 ```
 
-The demo is scripted and needs no API key. For real runs, copy `.env.example` to `.env` and add an LLM key (antrhopic or OpenAI etc.).
+The demo is scripted and needs no API key. For real runs, copy `.env.example` to `.env` and add an LLM key (this repo used anthropic).
+
+## Real data and simulation (v0.6)
+
+`portfolio` computes returns and covariance from Yahoo Finance prices, then simulates QAOA in Qiskit with a mixer Lean has approved. The values stay on your computer in `data/`, which git ignores.
+
+```
+uv run python -m portfolio runs/<saved run>.json
+```
+
+Results at depth 3 with q = 0.5, on prices from 2024-12-29 to 2026-12-29:
+
+| Rule | | QAOA | Mixer only | Guessing |
+|---|---|---|---|---|
+| 2 of 4 tech, 1 of 3 energy | Chance of the best choice | 58.8% | 3.8% | 5.6% |
+| | Approximation ratio | 0.939 | 0.549 | 0.481 |
+| Any 3 of 7 | Chance of the best choice | 1.0% | 1.5% | 2.9% |
+| | Approximation ratio | 0.791 | 0.605 | 0.540 |
+
+In the second case QAOA did better than guessing on average, but found the single best choice less often. These problems are small enough to solve by checking every choice. The simulation is exact, with no noise.
+
+This is one isolated run on past data, made to demonstrate the method. It is not a recommendation of what to invest in.
 
 ## What is not proved
 It is also important to mention what isn't proved through this project, for now. But these can be worked on and improved upon.
 
 - That the gates are unitary. The XY coefficients can be any values.
 - Anything about solution quality or hardware noise.
-- That a particular Qiskit circuit matches this model.
+- That the Qiskit code matches this model. A test compares the swap gate with it, but a test is not a proof.
 - That QAOA finds the best choice. Reachability says a series of swaps exists, not that a given depth and set of angles will get there.
 - That the AI understood the request or followed extra wishes. You confirm the rules, and wishes are not checked.
 
@@ -63,8 +84,9 @@ lake build --wfail
 - [x] v0.3: a checker that accepts or rejects swap pairs
 - [x] v0.4: reachability of every valid choice
 - [x] v0.5: an AI designer whose mixers Lean must approve
-- [ ] v0.6: real market data and Qiskit simulation
-- [ ] v0.7: interactive demo
+- [x] v0.6: real market data and Qiskit simulation
+- [ ] Later: more assets, and noisy simulation with Qiskit Aer
+
 
 ## Acknowledgments
 

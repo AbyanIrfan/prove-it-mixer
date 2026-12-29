@@ -1,0 +1,174 @@
+{
+  "run": "20261229_125255_pick_3_of_these_7_stocks.json",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AVGO",
+    "XOM",
+    "CVX",
+    "COP"
+  ],
+  "prices": {
+    "source": "Yahoo Finance",
+    "start": "2024-12-29",
+    "end": "2026-12-29"
+  },
+  "q": 0.5,
+  "depth": 3,
+  "valid_choices": 35,
+  "best": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+  ],
+  "most_likely": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1
+  ],
+  "qaoa": {
+    "chance_of_best": 0.010363255832717301,
+    "approximation_ratio": 0.7911546852006314
+  },
+  "mixer_only": {
+    "chance_of_best": 0.015071827735003865,
+    "approximation_ratio": 0.6047566617418766
+  },
+  "guessing": {
+    "chance_of_best": 0.02857142857142857,
+    "approximation_ratio": 0.5397309448549669
+  },
+  "chance_off_budget": 0.0,
+  "top": [
+    {
+      "choice": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "chance": 0.27731230334749885
+    },
+    {
+      "choice": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "chance": 0.1365715668501304
+    },
+    {
+      "choice": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "chance": 0.09074022194082253
+    },
+    {
+      "choice": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "chance": 0.07422038690041699
+    },
+    {
+      "choice": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "chance": 0.07371025867612882
+    },
+    {
+      "choice": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "chance": 0.07251505674106559
+    },
+    {
+      "choice": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "chance": 0.06634258542721465
+    },
+    {
+      "choice": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "chance": 0.027495452763897702
+    },
+    {
+      "choice": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "chance": 0.026565088335105642
+    },
+    {
+      "choice": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "chance": 0.013910805453738606
+    }
+  ],
+  "disclaimer": "This is one isolated run on past data, made to demonstrate the method. It is not a recommendation of what to invest in."
+}
