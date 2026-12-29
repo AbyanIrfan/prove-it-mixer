@@ -23,13 +23,15 @@ Many optimization problems have a hard rule, such as "pick exactly 3 of these 10
 
 `check` takes a list of swap pairs and either finds no problem or reports the first bad pair: out of range, a position swapped with itself, or a swap across groups. `check_sound` proves that if it finds no problem, every circuit built from those pairs keeps every group on budget.
 
+`findGap` looks for two positions in the same group with no path of swaps between them. `checks_reach` proves that if `check` and `findGap` both find no problem, swaps can turn any on-budget choice into any other.
+
 ## What is not proved
 It is also important to mention what isn't proved through this project, for now. But these can be worked on and improved upon.
 
 - That the gates are unitary. The XY coefficients can be any values.
 - Anything about solution quality or hardware noise.
 - That a particular Qiskit circuit matches this model.
-- That an accepted mixer is useful. An empty list of swaps is safe, but it never explores anything. That is the goal of v0.4.
+- That QAOA finds the best choice. Reachability says a series of swaps exists, not that a given depth and set of angles will get there.
 
 The mathematics is well known. This project formalizes it.
 
@@ -48,7 +50,7 @@ lake build --wfail
 - [x] v0.1: one budget
 - [x] v0.2: several groups, each with its own budget
 - [x] v0.3: a checker that accepts or rejects swap pairs
-- [ ] v0.4: reachability of every valid choice
+- [x] v0.4: reachability of every valid choice
 - [ ] v0.5: an AI designer whose mixers Lean must approve
 - [ ] v0.6: Qiskit simulation and an interactive demo
 
