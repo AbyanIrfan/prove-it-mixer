@@ -1,6 +1,10 @@
 name = "prove-it-mixer"
-version = "0.1.0"
-defaultTargets = ["ProveItMixer"]
+version = "0.5.0"
+defaultTargets = ["ProveItMixer", "judge"]
 
 [[lean_lib]]
 name = "ProveItMixer"
+
+[[lean_exe]]
+name = "judge"
+root = "Main"

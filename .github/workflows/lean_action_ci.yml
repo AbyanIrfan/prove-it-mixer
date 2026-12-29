@@ -15,3 +15,6 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           build-args: "--wfail"
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Test the designer
+        run: uv run pytest

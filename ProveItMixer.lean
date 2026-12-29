@@ -4,3 +4,4 @@ import ProveItMixer.Basic
 import ProveItMixer.Groups
 import ProveItMixer.Checker
 import ProveItMixer.Reach
+import ProveItMixer.Design

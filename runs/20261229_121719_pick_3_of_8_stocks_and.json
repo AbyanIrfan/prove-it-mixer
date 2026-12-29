@@ -1,0 +1,118 @@
+{
+  "request": "Pick 3 of 8 stocks, and keep stock 2 out of as many swaps as possible",
+  "model": "claude-sonnet-5-6",
+  "spec": {
+    "assets": [
+      {
+        "name": "stock 1",
+        "group": "stocks"
+      },
+      {
+        "name": "stock 2",
+        "group": "stocks"
+      },
+      {
+        "name": "stock 3",
+        "group": "stocks"
+      },
+      {
+        "name": "stock 4",
+        "group": "stocks"
+      },
+      {
+        "name": "stock 5",
+        "group": "stocks"
+      },
+      {
+        "name": "stock 6",
+        "group": "stocks"
+      },
+      {
+        "name": "stock 7",
+        "group": "stocks"
+      },
+      {
+        "name": "stock 8",
+        "group": "stocks"
+      }
+    ],
+    "groups": [
+      {
+        "name": "stocks",
+        "budget": 3
+      }
+    ],
+    "wishes": "Keep stock 2 out of as many swaps as possible.",
+    "problem": ""
+  },
+  "attempts": [
+    {
+      "design": {
+        "groups": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "budgets": [
+          3
+        ],
+        "start": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "reasoning": "Stock 2 (position 1) appears in only one swap, the minimum that keeps the group connected, and starts unselected. The other seven stocks form a ring, which gives them alternative routes for mixing.",
+      "verdict": {
+        "accepted": true,
+        "problems": []
+      }
+    }
+  ],
+  "accepted": true,
+  "certificate": "certificates/20261229_121719_pick_3_of_8_stocks_and.lean"
+}

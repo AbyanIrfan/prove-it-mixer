@@ -1,0 +1,221 @@
+{
+  "request": "Pick 2 of 4 tech stocks and 1 of 3 energy stocks.",
+  "model": "scripted demo (no AI)",
+  "spec": {
+    "assets": [
+      {
+        "name": "tech 1",
+        "group": "tech"
+      },
+      {
+        "name": "tech 2",
+        "group": "tech"
+      },
+      {
+        "name": "tech 3",
+        "group": "tech"
+      },
+      {
+        "name": "tech 4",
+        "group": "tech"
+      },
+      {
+        "name": "energy 1",
+        "group": "energy"
+      },
+      {
+        "name": "energy 2",
+        "group": "energy"
+      },
+      {
+        "name": "energy 3",
+        "group": "energy"
+      }
+    ],
+    "groups": [
+      {
+        "name": "tech",
+        "budget": 2
+      },
+      {
+        "name": "energy",
+        "budget": 1
+      }
+    ],
+    "wishes": "",
+    "problem": ""
+  },
+  "attempts": [
+    {
+      "design": {
+        "groups": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "budgets": [
+          2,
+          1
+        ],
+        "start": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "reasoning": "Connect all seven assets in one line.",
+      "verdict": {
+        "accepted": false,
+        "problems": [
+          {
+            "kind": "cross_group",
+            "message": "Pair (3, 4) swaps across two groups, which can break both budgets."
+          }
+        ]
+      }
+    },
+    {
+      "design": {
+        "groups": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "budgets": [
+          2,
+          1
+        ],
+        "start": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "reasoning": "Remove the swap between tech and energy.",
+      "verdict": {
+        "accepted": false,
+        "problems": [
+          {
+            "kind": "gap",
+            "message": "Positions 0 and 2 are in the same group, but no path of swaps joins them."
+          }
+        ]
+      }
+    },
+    {
+      "design": {
+        "groups": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "budgets": [
+          2,
+          1
+        ],
+        "start": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "reasoning": "Connect each group in its own line.",
+      "verdict": {
+        "accepted": true,
+        "problems": []
+      }
+    }
+  ],
+  "accepted": true,
+  "certificate": "certificates/20261229_120506_pick_2_of_4_tech_stocks.lean"
+}

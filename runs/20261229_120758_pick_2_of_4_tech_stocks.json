@@ -1,0 +1,113 @@
+{
+  "request": "Pick 2 of 4 tech stocks and 1 of 3 energy stocks",
+  "model": "claude-sonnet-5-6",
+  "spec": {
+    "assets": [
+      {
+        "name": "tech 1",
+        "group": "tech"
+      },
+      {
+        "name": "tech 2",
+        "group": "tech"
+      },
+      {
+        "name": "tech 3",
+        "group": "tech"
+      },
+      {
+        "name": "tech 4",
+        "group": "tech"
+      },
+      {
+        "name": "energy 1",
+        "group": "energy"
+      },
+      {
+        "name": "energy 2",
+        "group": "energy"
+      },
+      {
+        "name": "energy 3",
+        "group": "energy"
+      }
+    ],
+    "groups": [
+      {
+        "name": "tech",
+        "budget": 2
+      },
+      {
+        "name": "energy",
+        "budget": 1
+      }
+    ],
+    "wishes": "",
+    "problem": ""
+  },
+  "attempts": [
+    {
+      "design": {
+        "groups": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "budgets": [
+          2,
+          1
+        ],
+        "start": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            4
+          ]
+        ]
+      },
+      "reasoning": "Each group gets its own ring of swaps, which connects all its positions while keeping each group's number of ones fixed. The start state has two ones in group 0 and one in group 1, matching the budgets.",
+      "verdict": {
+        "accepted": true,
+        "problems": []
+      }
+    }
+  ],
+  "accepted": true,
+  "certificate": "certificates/20261229_120758_pick_2_of_4_tech_stocks.lean"
+}
